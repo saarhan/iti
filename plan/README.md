@@ -8,6 +8,7 @@
 |-----|--------|
 | [`PROJECT_ANALYSIS.md`](./PROJECT_ANALYSIS.md) | تحليل المشروع ملف بملف |
 | [`01-frontend-rebuild.md`](./01-frontend-rebuild.md) | خطة إعادة بناء الفرونت بالكامل |
+| [`02-react-frontend.md`](./02-react-frontend.md) | فرونت React منفصل + API صغيرة |
 
 ## تسمية الخطط اللاحقة
 

@@ -34,9 +34,13 @@ class Post extends Model
     {
         parent::boot();
     
-        static::deleting(function ($post) {
+        static::forceDeleted(function ($post) {
+            if (! $post->image) {
+                return;
+            }
+
             $imagePath = 'posts/' . basename($post->image);
-            if ($post->image && Storage::disk('public')->exists($imagePath)) {
+            if (Storage::disk('public')->exists($imagePath)) {
                 Storage::disk('public')->delete($imagePath);
             }
         });
