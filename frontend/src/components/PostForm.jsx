@@ -59,9 +59,13 @@ export default function PostForm({
       </label>
       <label>
         Image
-        <input type="file" accept="image/png,image/jpeg" onChange={onFile} required={requireImage && !preview} />
+        <input className="file-input" type="file" accept="image/png,image/jpeg" onChange={onFile} required={requireImage && !preview} />
       </label>
-      {preview && <img className="preview" src={preview} alt="Selected post" />}
+      {preview && (
+        <div className="preview-wrap">
+          <img className="preview" src={preview} alt="Selected post" />
+        </div>
+      )}
       <div className="form-actions">
         <button type="submit" className="btn btn-primary" disabled={pending}>
           {pending ? 'Saving…' : submitLabel}

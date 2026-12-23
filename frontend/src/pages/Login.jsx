@@ -31,28 +31,36 @@ export default function Login() {
   }
 
   return (
-    <section className="panel">
-      <h1>Log in</h1>
-      {location.state?.notice && <p className="notice">{location.state.notice}</p>}
-      <form className="form" onSubmit={onSubmit}>
-        <Alert error={error} />
-        <label>
-          Email
-          <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
-        </label>
-        <label>
-          Password
-          <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
-        </label>
-        <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? 'Checking…' : 'Log in'}
-        </button>
-      </form>
-      <p className="fineprint">
-        <Link to="/forgot-password">Forgot password?</Link>
-        <span> · </span>
-        <Link to="/register">Create an account</Link>
-      </p>
+    <section className="auth-band">
+      <div className="container">
+        <div className="panel reveal">
+          <p className="eyebrow panel-eyebrow">01 · Access</p>
+          <h1>Log in</h1>
+          <p className="lede">Enter your credentials to open the post desk.</p>
+          {location.state?.notice && <p className="notice">{location.state.notice}</p>}
+          <form className="form" onSubmit={onSubmit}>
+            <Alert error={error} />
+            <label>
+              Email
+              <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+            </label>
+            <label>
+              Password
+              <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+            </label>
+            <div className="form-actions">
+              <button type="submit" className="btn btn-primary" disabled={pending}>
+                {pending ? 'Checking…' : 'Log in'}
+              </button>
+            </div>
+          </form>
+          <p className="fineprint">
+            <Link to="/forgot-password" className="link-editorial">Forgot password?</Link>
+            <span> · </span>
+            <Link to="/register" className="link-editorial">Create an account</Link>
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

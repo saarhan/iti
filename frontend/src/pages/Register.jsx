@@ -35,31 +35,41 @@ export default function Register() {
   }
 
   return (
-    <section className="panel">
-      <h1>Create an account</h1>
-      <form className="form" onSubmit={onSubmit}>
-        <Alert error={error} />
-        <label>
-          Name
-          <input value={form.name} onChange={setField('name')} required />
-        </label>
-        <label>
-          Email
-          <input type="email" value={form.email} onChange={setField('email')} required />
-        </label>
-        <label>
-          Password
-          <input type="password" value={form.password} onChange={setField('password')} required minLength={8} />
-        </label>
-        <label>
-          Confirm password
-          <input type="password" value={form.password_confirmation} onChange={setField('password_confirmation')} required minLength={8} />
-        </label>
-        <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? 'Creating…' : 'Register'}
-        </button>
-      </form>
-      <p className="fineprint"><Link to="/login">Already registered? Log in</Link></p>
+    <section className="auth-band">
+      <div className="container">
+        <div className="panel reveal">
+          <p className="eyebrow panel-eyebrow">02 · Membership</p>
+          <h1>Create an account</h1>
+          <p className="lede">Set up your private workspace for drafting and archiving posts.</p>
+          <form className="form" onSubmit={onSubmit}>
+            <Alert error={error} />
+            <label>
+              Name
+              <input value={form.name} onChange={setField('name')} required />
+            </label>
+            <label>
+              Email
+              <input type="email" value={form.email} onChange={setField('email')} required />
+            </label>
+            <label>
+              Password
+              <input type="password" value={form.password} onChange={setField('password')} required minLength={8} />
+            </label>
+            <label>
+              Confirm password
+              <input type="password" value={form.password_confirmation} onChange={setField('password_confirmation')} required minLength={8} />
+            </label>
+            <div className="form-actions">
+              <button type="submit" className="btn btn-primary" disabled={pending}>
+                {pending ? 'Creating…' : 'Register'}
+              </button>
+            </div>
+          </form>
+          <p className="fineprint">
+            <Link to="/login" className="link-editorial">Already registered? Log in</Link>
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

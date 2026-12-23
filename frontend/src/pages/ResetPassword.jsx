@@ -36,28 +36,38 @@ export default function ResetPassword() {
   }
 
   return (
-    <section className="panel">
-      <h1>Choose a new password</h1>
-      {!token && <p className="alert">This reset link is missing its token.</p>}
-      <form className="form" onSubmit={onSubmit}>
-        <Alert error={error} />
-        <label>
-          Email
-          <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
-        </label>
-        <label>
-          New password
-          <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} />
-        </label>
-        <label>
-          Confirm password
-          <input type="password" value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} required minLength={8} />
-        </label>
-        <button type="submit" className="btn btn-primary" disabled={pending || !token}>
-          {pending ? 'Saving…' : 'Update password'}
-        </button>
-      </form>
-      <p className="fineprint"><Link to="/login">Back to log in</Link></p>
+    <section className="auth-band">
+      <div className="container">
+        <div className="panel reveal">
+          <p className="eyebrow panel-eyebrow">04 · Recovery</p>
+          <h1>Choose a new password</h1>
+          <p className="lede">Set a fresh password to regain access to your post desk.</p>
+          {!token && <p className="alert">This reset link is missing its token.</p>}
+          <form className="form" onSubmit={onSubmit}>
+            <Alert error={error} />
+            <label>
+              Email
+              <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+            </label>
+            <label>
+              New password
+              <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} />
+            </label>
+            <label>
+              Confirm password
+              <input type="password" value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} required minLength={8} />
+            </label>
+            <div className="form-actions">
+              <button type="submit" className="btn btn-primary" disabled={pending || !token}>
+                {pending ? 'Saving…' : 'Update password'}
+              </button>
+            </div>
+          </form>
+          <p className="fineprint">
+            <Link to="/login" className="link-editorial">Back to log in</Link>
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
