@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, errorLines } from '../api/client';
+import { useAuth } from '../auth/AuthContext';
 import ConfirmButton from '../components/ConfirmButton';
 
 function formatDate(value) {
@@ -13,6 +14,7 @@ function formatDate(value) {
 }
 
 export default function TrashedPosts() {
+  const { user } = useAuth();
   const [page, setPage] = useState(1);
   const [refresh, setRefresh] = useState(0);
   const [payload, setPayload] = useState(null);
@@ -75,7 +77,9 @@ export default function TrashedPosts() {
                   </tr>
                 </thead>
                 <tbody>
-                  {posts.map((post) => (
+                  {posts.map((post) => {
+                    const isOwner = Boolean(user && post.user && Number(user.id) === Number(post.user.id));
+                    return (
                     <tr key={post.id}>
                       <td data-label="Title">
                         <strong className="table-row-title">{post.title}</strong>
@@ -83,30 +87,39 @@ export default function TrashedPosts() {
                       <td data-label="Slug"><span className="slug">{post.slug}</span></td>
                       <td data-label="Deleted">{formatDate(post.deleted_at)}</td>
                       <td data-label="Actions" className="actions">
-                        <button
-                          type="button"
-                          className="btn btn-line-dark"
-                          onClick={async () => {
-                            const data = await api(`/posts/${post.id}/restore`, { method: 'PUT' });
-                            setNotice(data.message || 'Post restored successfully.');
-                            setRefresh((value) => value + 1);
-                          }}
-                        >
-                          Restore
-                        </button>
-                        <ConfirmButton
-                          label="Delete forever"
-                          confirmLabel="Delete forever"
-                          className="btn btn-danger"
-                          onConfirm={async () => {
-                            const data = await api(`/posts/${post.id}/force`, { method: 'DELETE' });
-                            setNotice(data.message || 'Post permanently deleted.');
-                            setRefresh((value) => value + 1);
-                          }}
-                        />
+                        {isOwner ? (
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn-line-dark"
+                              onClick={async () => {
+                                const data = await api(`/posts/${post.slug}/restore`, { method: 'PUT' });
+                                setNotice(data.message || 'Post restored successfully.');
+                                setRefresh((value) => value + 1);
+                              }}
+                            >
+                              Restore
+                            </button>
+                            <ConfirmButton
+                              label="Delete forever"
+                              confirmLabel="Delete forever"
+                              title="Permanently delete post?"
+                              description={`"${post.title}" and its attached image will be permanently deleted. This action cannot be undone.`}
+                              className="btn btn-danger"
+                              onConfirm={async () => {
+                                const data = await api(`/posts/${post.slug}/force`, { method: 'DELETE' });
+                                setNotice(data.message || 'Post permanently deleted.');
+                                setRefresh((value) => value + 1);
+                              }}
+                            />
+                          </>
+                        ) : (
+                          <span className="fineprint">Read-only</span>
+                        )}
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

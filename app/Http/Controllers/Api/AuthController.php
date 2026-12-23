@@ -8,6 +8,7 @@ use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -81,11 +82,21 @@ class AuthController extends Controller
             return $frontend.'/reset-password?token='.$token.'&email='.urlencode($user->email);
         });
 
-        $status = Password::sendResetLink($request->only('email'));
+        try {
+            $status = Password::sendResetLink($request->only('email'));
+            if ($status !== Password::RESET_LINK_SENT) {
+                Log::info('Password reset link not sent', ['status' => $status, 'email' => $request->input('email')]);
+            }
+        } catch (\Throwable $exception) {
+            Log::error('Password reset email failed', [
+                'email' => $request->input('email'),
+                'exception' => $exception,
+            ]);
+        }
 
         return response()->json([
-            'message' => __($status),
-        ], $status === Password::RESET_LINK_SENT ? 200 : 422);
+            'message' => 'If an account exists for that email, a reset link has been sent.',
+        ], 200);
     }
 
     public function resetPassword(Request $request)

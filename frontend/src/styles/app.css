@@ -788,6 +788,7 @@ a {
   position: absolute;
   top: -0.75rem;
   right: 1.5rem;
+  z-index: 3;
   background: var(--gold);
   color: var(--green-deep);
   padding: 0.28rem 0.7rem;
@@ -796,6 +797,7 @@ a {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 500;
+  animation: fadeLift 0.8s var(--ease-editorial) 0.45s both;
 }
 
 /* Marquee Strip */
@@ -1315,6 +1317,28 @@ html.js-anim .reveal.in-view {
   color: var(--gold-bright);
 }
 
+.footer-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-on-dark-muted);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.footer-link-btn:hover {
+  color: var(--gold-bright);
+}
+
+.footer-user {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -1472,6 +1496,23 @@ textarea:focus {
 .alert p,
 .notice {
   margin: 0.2rem 0;
+}
+
+.field-error {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--danger);
+  margin-top: 0.1rem;
+}
+
+input.input-error,
+textarea.input-error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgba(155, 46, 46, 0.14);
 }
 
 .notice {
@@ -1712,6 +1753,222 @@ tr:hover .thumb-wrap .thumb {
   line-height: 1.15;
 }
 
+/* Placeholder Covers */
+.thumb-placeholder,
+.cover-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 28% 30%, rgba(198, 161, 91, 0.34), transparent 58%),
+    linear-gradient(135deg, var(--green) 0%, #1C3A2C 65%, #264A39 100%);
+  border: 1px solid var(--beige-border);
+  overflow: hidden;
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.thumb-placeholder::after,
+.cover-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(237, 230, 214, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 230, 214, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.thumb-placeholder {
+  width: 78px;
+  height: 54px;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+}
+
+.cover-placeholder {
+  width: 100%;
+  min-height: 15rem;
+  padding: 2rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cover-placeholder strong {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink-on-dark);
+}
+
+.thumb-placeholder span,
+.cover-placeholder span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Styled Upload Control */
+.upload-field {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.upload-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed var(--gold-dark);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus-within {
+  background: var(--beige-light);
+  border-color: var(--green);
+}
+
+.upload-dropzone.input-error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgba(155, 46, 46, 0.14);
+}
+
+.upload-cta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.upload-hint {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+.upload-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--beige-border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--green);
+}
+
+.upload-meta-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-remove {
+  background: none;
+  border: 0;
+  padding: 0.15rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--danger);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.upload-remove:hover {
+  text-decoration: underline;
+}
+
+/* Confirmation Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(9, 21, 15, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  animation: fadeIn 0.2s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-dialog {
+  width: min(29rem, 100%);
+  background: var(--beige-light);
+  color: var(--ink);
+  border: 1px solid var(--beige-border);
+  border-top: 2px solid var(--gold);
+  box-shadow: var(--shadow-dark);
+  padding: 2rem;
+  animation: fadeLift 0.28s var(--ease-editorial) both;
+}
+
+.modal-dialog h2 {
+  font-size: 1.95rem;
+  color: var(--green);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.modal-dialog p {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.modal-dialog .alert {
+  margin-top: 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--beige-border);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid {
@@ -1863,7 +2120,10 @@ tr:hover .thumb-wrap .thumb {
   .hero-line-inner,
   .hero-lede,
   .hero-actions,
-  .hero-frame {
+  .hero-frame,
+  .hero-frame-tag,
+  .modal-backdrop,
+  .modal-dialog {
     animation: none !important;
   }
 

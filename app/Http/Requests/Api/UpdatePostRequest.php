@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Api;
 
+use App\Models\Post;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePostRequest extends FormRequest
 {
@@ -13,8 +15,11 @@ class UpdatePostRequest extends FormRequest
 
     public function rules(): array
     {
+        $slug = $this->route('slug') ?? $this->route('id');
+        $postId = Post::where('slug', $slug)->value('id');
+
         return [
-            'title' => 'required|min:3|unique:posts,title,' . $this->route('id'),
+            'title' => ['required', 'min:3', Rule::unique('posts', 'title')->ignore($postId)],
             'description' => 'required|min:10',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ];

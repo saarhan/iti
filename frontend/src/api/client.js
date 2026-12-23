@@ -51,7 +51,8 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
     const pathName = window.location.pathname;
     const stay = ['/', '/login', '/register', '/forgot-password', '/reset-password'].includes(pathName);
     if (!stay) {
-      window.location.assign('/login');
+      const target = encodeURIComponent(pathName + window.location.search);
+      window.location.assign(`/login?from=${target}`);
     }
   }
 

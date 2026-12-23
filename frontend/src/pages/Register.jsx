@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
@@ -15,6 +15,22 @@ export default function Register() {
   });
   const [error, setError] = useState(null);
   const [pending, setPending] = useState(false);
+  const fieldRefs = useRef({});
+  const alertRef = useRef(null);
+
+  const fieldErrors = error?.errors || {};
+  const hasFieldErrors = Object.keys(fieldErrors).length > 0;
+
+  useEffect(() => {
+    if (!error) return;
+    const order = ['name', 'email', 'password', 'password_confirmation'];
+    const firstKey = order.find((key) => fieldErrors[key]?.length);
+    const target = firstKey ? fieldRefs.current[firstKey] : alertRef.current;
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.focus?.({ preventScroll: true });
+    }
+  }, [error]);
 
   function setField(key) {
     return (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -42,22 +58,83 @@ export default function Register() {
           <h1>Create an account</h1>
           <p className="lede">Set up your private workspace for drafting and archiving posts.</p>
           <form className="form" onSubmit={onSubmit}>
-            <Alert error={error} />
+            {error && !hasFieldErrors && (
+              <div ref={alertRef} tabIndex={-1}>
+                <Alert error={error} />
+              </div>
+            )}
             <label>
               Name
-              <input value={form.name} onChange={setField('name')} required />
+              <input
+                ref={(el) => { fieldRefs.current.name = el; }}
+                className={fieldErrors.name?.length ? 'input-error' : undefined}
+                aria-invalid={Boolean(fieldErrors.name?.length)}
+                aria-describedby={fieldErrors.name?.length ? 'register-name-error' : undefined}
+                value={form.name}
+                onChange={setField('name')}
+                required
+              />
+              {fieldErrors.name?.length > 0 && (
+                <span id="register-name-error" className="field-error" role="alert">
+                  {fieldErrors.name[0]}
+                </span>
+              )}
             </label>
             <label>
               Email
-              <input type="email" value={form.email} onChange={setField('email')} required />
+              <input
+                ref={(el) => { fieldRefs.current.email = el; }}
+                type="email"
+                className={fieldErrors.email?.length ? 'input-error' : undefined}
+                aria-invalid={Boolean(fieldErrors.email?.length)}
+                aria-describedby={fieldErrors.email?.length ? 'register-email-error' : undefined}
+                value={form.email}
+                onChange={setField('email')}
+                required
+              />
+              {fieldErrors.email?.length > 0 && (
+                <span id="register-email-error" className="field-error" role="alert">
+                  {fieldErrors.email[0]}
+                </span>
+              )}
             </label>
             <label>
               Password
-              <input type="password" value={form.password} onChange={setField('password')} required minLength={8} />
+              <input
+                ref={(el) => { fieldRefs.current.password = el; }}
+                type="password"
+                className={fieldErrors.password?.length ? 'input-error' : undefined}
+                aria-invalid={Boolean(fieldErrors.password?.length)}
+                aria-describedby={fieldErrors.password?.length ? 'register-password-error' : undefined}
+                value={form.password}
+                onChange={setField('password')}
+                required
+                minLength={8}
+              />
+              {fieldErrors.password?.length > 0 && (
+                <span id="register-password-error" className="field-error" role="alert">
+                  {fieldErrors.password[0]}
+                </span>
+              )}
             </label>
             <label>
               Confirm password
-              <input type="password" value={form.password_confirmation} onChange={setField('password_confirmation')} required minLength={8} />
+              <input
+                ref={(el) => { fieldRefs.current.password_confirmation = el; }}
+                type="password"
+                className={fieldErrors.password_confirmation?.length ? 'input-error' : undefined}
+                aria-invalid={Boolean(fieldErrors.password_confirmation?.length)}
+                aria-describedby={fieldErrors.password_confirmation?.length ? 'register-password-confirmation-error' : undefined}
+                value={form.password_confirmation}
+                onChange={setField('password_confirmation')}
+                required
+                minLength={8}
+              />
+              {fieldErrors.password_confirmation?.length > 0 && (
+                <span id="register-password-confirmation-error" className="field-error" role="alert">
+                  {fieldErrors.password_confirmation[0]}
+                </span>
+              )}
             </label>
             <div className="form-actions">
               <button type="submit" className="btn btn-primary" disabled={pending}>

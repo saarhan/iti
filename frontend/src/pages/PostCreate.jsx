@@ -23,7 +23,6 @@ export default function PostCreate() {
           <div className="panel post-detail reveal">
             <p className="eyebrow panel-eyebrow">Draft Details</p>
             <PostForm
-              requireImage
               submitLabel="Create"
               onSubmit={async (body) => {
                 await api('/posts', { method: 'POST', body });

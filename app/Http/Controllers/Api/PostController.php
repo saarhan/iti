@@ -22,7 +22,12 @@ class PostController extends Controller
     {
         $data = $request->validated();
         $data['user_id'] = $request->user()->id;
-        $data['image'] = $request->file('image')->store('posts', 'public');
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        } else {
+            unset($data['image']);
+        }
 
         $post = Post::create($data);
         $post->load('user');
@@ -33,9 +38,9 @@ class PostController extends Controller
             ->setStatusCode(201);
     }
 
-    public function show($id)
+    public function show($slug)
     {
-        $post = Post::with('user')->find($id);
+        $post = Post::with('user')->where('slug', $slug)->first();
 
         if (! $post) {
             return response()->json(['message' => 'Post not found.'], 404);
@@ -44,13 +49,15 @@ class PostController extends Controller
         return new PostResource($post);
     }
 
-    public function update(UpdatePostRequest $request, $id)
+    public function update(UpdatePostRequest $request, $slug)
     {
-        $post = Post::find($id);
+        $post = Post::where('slug', $slug)->first();
 
         if (! $post) {
             return response()->json(['message' => 'Post not found.'], 404);
         }
+
+        $this->authorize('update', $post);
 
         $data = $request->validated();
 
@@ -68,13 +75,15 @@ class PostController extends Controller
             ->additional(['message' => 'Post updated successfully!']);
     }
 
-    public function destroy($id)
+    public function destroy($slug)
     {
-        $post = Post::find($id);
+        $post = Post::where('slug', $slug)->first();
 
         if (! $post) {
             return response()->json(['message' => 'Post not found.'], 404);
         }
+
+        $this->authorize('delete', $post);
 
         $post->delete();
 
@@ -88,13 +97,15 @@ class PostController extends Controller
         return PostResource::collection($posts);
     }
 
-    public function restore($id)
+    public function restore($slug)
     {
-        $post = Post::onlyTrashed()->with('user')->find($id);
+        $post = Post::onlyTrashed()->with('user')->where('slug', $slug)->first();
 
         if (! $post) {
             return response()->json(['message' => 'Post not found.'], 404);
         }
+
+        $this->authorize('restore', $post);
 
         $post->restore();
 
@@ -102,13 +113,15 @@ class PostController extends Controller
             ->additional(['message' => 'Post restored successfully.']);
     }
 
-    public function forceDelete($id)
+    public function forceDelete($slug)
     {
-        $post = Post::withTrashed()->find($id);
+        $post = Post::withTrashed()->where('slug', $slug)->first();
 
         if (! $post) {
             return response()->json(['message' => 'Post not found.'], 404);
         }
+
+        $this->authorize('forceDelete', $post);
 
         $post->forceDelete();
 

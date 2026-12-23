@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api, errorLines, mediaUrl } from '../api/client';
+import { useAuth } from '../auth/AuthContext';
 import ConfirmButton from '../components/ConfirmButton';
 
 function formatDate(value) {
@@ -13,6 +14,7 @@ function formatDate(value) {
 }
 
 export default function PostList() {
+  const { user } = useAuth();
   const location = useLocation();
   const [page, setPage] = useState(1);
   const [refresh, setRefresh] = useState(0);
@@ -76,36 +78,49 @@ export default function PostList() {
                   </tr>
                 </thead>
                 <tbody>
-                  {posts.map((post) => (
+                  {posts.map((post) => {
+                    const isOwner = Boolean(user && post.user && Number(user.id) === Number(post.user.id));
+                    return (
                     <tr key={post.id}>
                       <td data-label="Image">
                         {post.image_url ? (
                           <span className="thumb-wrap">
                             <img className="thumb" src={mediaUrl(post.image_url)} alt="" />
                           </span>
-                        ) : '—'}
+                        ) : (
+                          <span className="thumb-placeholder" aria-label="No cover image">
+                            <span>No image</span>
+                          </span>
+                        )}
                       </td>
                       <td data-label="Title">
                         <strong className="table-row-title">{post.title}</strong>
-                        <span className="slug">{post.slug}</span>
+                        <span className="slug">/{post.slug}</span>
                       </td>
                       <td data-label="Author">{post.user?.name || 'Unknown'}</td>
                       <td data-label="Created">{formatDate(post.created_at)}</td>
                       <td data-label="Actions" className="actions">
-                        <Link to={`/posts/${post.id}`} className="link-editorial">View</Link>
-                        <Link to={`/posts/${post.id}/edit`} className="link-editorial">Edit</Link>
-                        <ConfirmButton
-                          label="Delete"
-                          confirmLabel="Delete this post"
-                          className="btn btn-danger"
-                          onConfirm={async () => {
-                            await api(`/posts/${post.id}`, { method: 'DELETE' });
-                            setRefresh((value) => value + 1);
-                          }}
-                        />
+                        <Link to={`/posts/${post.slug}`} className="link-editorial">View</Link>
+                        {isOwner && (
+                          <>
+                            <Link to={`/posts/${post.slug}/edit`} className="link-editorial">Edit</Link>
+                            <ConfirmButton
+                              label="Delete"
+                              confirmLabel="Move to trash"
+                              title="Move post to trash?"
+                              description={`"${post.title}" will be removed from the live ledger. You can restore it later from Trashed.`}
+                              className="btn btn-danger"
+                              onConfirm={async () => {
+                                await api(`/posts/${post.slug}`, { method: 'DELETE' });
+                                setRefresh((value) => value + 1);
+                              }}
+                            />
+                          </>
+                        )}
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

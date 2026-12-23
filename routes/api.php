@@ -14,12 +14,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::get('/posts/trashed', [PostController::class, 'trashed']);
-    Route::put('/posts/{id}/restore', [PostController::class, 'restore']);
-    Route::delete('/posts/{id}/force', [PostController::class, 'forceDelete']);
+    Route::put('/posts/{slug}/restore', [PostController::class, 'restore']);
+    Route::delete('/posts/{slug}/force', [PostController::class, 'forceDelete']);
 
     Route::get('/posts', [PostController::class, 'index']);
     Route::post('/posts', [PostController::class, 'store']);
-    Route::get('/posts/{id}', [PostController::class, 'show']);
-    Route::match(['put', 'post'], '/posts/{id}', [PostController::class, 'update']);
-    Route::delete('/posts/{id}', [PostController::class, 'destroy']);
+    Route::get('/posts/{slug}', [PostController::class, 'show']);
+    Route::match(['put', 'post'], '/posts/{slug}', [PostController::class, 'update']);
+    Route::delete('/posts/{slug}', [PostController::class, 'destroy']);
 });

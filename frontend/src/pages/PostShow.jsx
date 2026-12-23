@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, errorLines, mediaUrl } from '../api/client';
+import { useAuth } from '../auth/AuthContext';
 
 function formatDate(value) {
   if (!value) return '—';
@@ -12,13 +13,14 @@ function formatDate(value) {
 }
 
 export default function PostShow() {
-  const { id } = useParams();
+  const { user } = useAuth();
+  const { slug } = useParams();
   const [post, setPost] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let gone = false;
-    api(`/posts/${id}`)
+    api(`/posts/${slug}`)
       .then((data) => {
         if (!gone) setPost(data.data);
       })
@@ -28,7 +30,7 @@ export default function PostShow() {
     return () => {
       gone = true;
     };
-  }, [id]);
+  }, [slug]);
 
   const lines = errorLines(error);
 
@@ -49,6 +51,8 @@ export default function PostShow() {
 
   if (!post) return <p className="status">Loading…</p>;
 
+  const isOwner = Boolean(user && post.user && Number(user.id) === Number(post.user.id));
+
   return (
     <>
       <section className="desk-hero">
@@ -58,16 +62,23 @@ export default function PostShow() {
             <h1>{post.title}</h1>
             <p className="lede">{formatDate(post.created_at)}</p>
           </div>
-          <Link to={`/posts/${post.id}/edit`} className="btn btn-primary">Edit</Link>
+          {isOwner && <Link to={`/posts/${post.slug}/edit`} className="btn btn-primary">Edit</Link>}
         </div>
       </section>
 
       <section className="band band-beige band-page">
         <div className="container">
           <article className="panel post-detail reveal">
-            {post.image_url && (
+            {post.image_url ? (
               <div className="cover-wrap">
                 <img className="cover" src={mediaUrl(post.image_url)} alt="" />
+              </div>
+            ) : (
+              <div className="cover-wrap">
+                <div className="cover-placeholder">
+                  <span>ITI Post Desk</span>
+                  <strong>No cover image attached</strong>
+                </div>
               </div>
             )}
             <div className="post-meta-row">
@@ -78,7 +89,7 @@ export default function PostShow() {
             <p className="slug">/{post.slug}</p>
             <p className="description">{post.description}</p>
             <div className="form-actions">
-              <Link to={`/posts/${post.id}/edit`} className="btn btn-primary">Edit</Link>
+              {isOwner && <Link to={`/posts/${post.slug}/edit`} className="btn btn-primary">Edit</Link>}
               <Link to="/posts" className="btn btn-quiet">Back</Link>
             </div>
           </article>

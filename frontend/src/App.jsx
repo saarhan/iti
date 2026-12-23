@@ -28,8 +28,8 @@ export default function App() {
           <Route path="/posts" element={<PostList />} />
           <Route path="/posts/new" element={<PostCreate />} />
           <Route path="/posts/trashed" element={<TrashedPosts />} />
-          <Route path="/posts/:id" element={<PostShow />} />
-          <Route path="/posts/:id/edit" element={<PostEdit />} />
+          <Route path="/posts/:slug" element={<PostShow />} />
+          <Route path="/posts/:slug/edit" element={<PostEdit />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

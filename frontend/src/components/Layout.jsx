@@ -227,19 +227,41 @@ export default function Layout() {
               <p className="footer-heading">Workspace</p>
               <ul className="footer-links">
                 <li><Link to="/" className="link-editorial">Overview</Link></li>
-                <li><Link to="/home" className="link-editorial">Desk Home</Link></li>
-                <li><Link to="/posts" className="link-editorial">All Posts</Link></li>
-                <li><Link to="/posts/new" className="link-editorial">Create Post</Link></li>
-                <li><Link to="/posts/trashed" className="link-editorial">Trashed Posts</Link></li>
+                {user ? (
+                  <>
+                    <li><Link to="/home" className="link-editorial">Desk Home</Link></li>
+                    <li><Link to="/posts" className="link-editorial">All Posts</Link></li>
+                    <li><Link to="/posts/new" className="link-editorial">Create Post</Link></li>
+                    <li><Link to="/posts/trashed" className="link-editorial">Trashed Posts</Link></li>
+                  </>
+                ) : (
+                  <>
+                    <li><a href="/#features" className="link-editorial">Features</a></li>
+                    <li><a href="/#workflow" className="link-editorial">Workflow</a></li>
+                  </>
+                )}
               </ul>
             </div>
 
             <div>
-              <p className="footer-heading">Account</p>
+              <p className="footer-heading">{user ? 'Session' : 'Account'}</p>
               <ul className="footer-links">
-                <li><Link to="/login" className="link-editorial">Log in</Link></li>
-                <li><Link to="/register" className="link-editorial">Create account</Link></li>
-                <li><Link to="/forgot-password" className="link-editorial">Reset password</Link></li>
+                {user ? (
+                  <>
+                    <li className="footer-user">{user.name}</li>
+                    <li>
+                      <button type="button" className="footer-link-btn link-editorial" onClick={onLogout}>
+                        Log out
+                      </button>
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li><Link to="/login" className="link-editorial">Log in</Link></li>
+                    <li><Link to="/register" className="link-editorial">Create account</Link></li>
+                    <li><Link to="/forgot-password" className="link-editorial">Reset password</Link></li>
+                  </>
+                )}
               </ul>
             </div>
           </div>

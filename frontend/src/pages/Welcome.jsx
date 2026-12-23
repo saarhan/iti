@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link, Navigate, Outlet } from 'react-router-dom';
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 
 const MARQUEE_ITEMS = [
@@ -49,7 +49,7 @@ const STEPS = [
     num: '03',
     title: 'Restore or Purge',
     body: 'Send outdated posts to the trash for safekeeping, bring them back in one step, or clear them for good.',
-    route: 'PUT /api/posts/{id}/restore',
+    route: 'PUT /api/posts/{slug}/restore',
   },
 ];
 
@@ -145,8 +145,8 @@ export default function Welcome() {
           </div>
 
           <div className="hero-visual">
+            <span className="hero-frame-tag">Live Folio</span>
             <div className="hero-frame">
-              <span className="hero-frame-tag">Live Folio</span>
               <article className="hero-folio">
                 <div className="hero-folio-inner">
                   <div className="folio-meta">
@@ -363,8 +363,20 @@ export default function Welcome() {
 
 export function RequireAuth() {
   const { user, ready } = useAuth();
+  const location = useLocation();
   if (!ready) return <p className="status">Loading…</p>;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{
+          notice: 'Please log in to continue.',
+          from: `${location.pathname}${location.search}`,
+        }}
+      />
+    );
+  }
   return <Outlet />;
 }
 

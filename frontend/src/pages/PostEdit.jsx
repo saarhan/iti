@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, errorLines } from '../api/client';
+import { useAuth } from '../auth/AuthContext';
 import PostForm from '../components/PostForm';
 
 export default function PostEdit() {
-  const { id } = useParams();
+  const { user } = useAuth();
+  const { slug } = useParams();
   const navigate = useNavigate();
   const [post, setPost] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let gone = false;
-    api(`/posts/${id}`)
+    api(`/posts/${slug}`)
       .then((data) => {
         if (!gone) setPost(data.data);
       })
@@ -21,7 +23,7 @@ export default function PostEdit() {
     return () => {
       gone = true;
     };
-  }, [id]);
+  }, [slug]);
 
   const lines = errorLines(error);
 
@@ -41,6 +43,21 @@ export default function PostEdit() {
   }
 
   if (!post) return <p className="status">Loading…</p>;
+
+  if (user && post.user && Number(user.id) !== Number(post.user.id)) {
+    return (
+      <section className="band band-beige band-page">
+        <div className="container">
+          <div className="panel reveal">
+            <div className="alert" role="alert"><p>You are not authorized to edit this post.</p></div>
+            <p className="fineprint">
+              <Link to="/posts" className="link-editorial">Back to posts</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <>
@@ -64,7 +81,7 @@ export default function PostEdit() {
               initial={post}
               submitLabel="Update"
               onSubmit={async (body) => {
-                await api(`/posts/${post.id}`, { method: 'POST', body });
+                await api(`/posts/${post.slug}`, { method: 'POST', body });
                 navigate('/posts', { state: { notice: 'Post updated successfully!' } });
               }}
             />
