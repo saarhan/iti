@@ -318,8 +318,14 @@ a {
   font-size: 0.74rem;
   letter-spacing: 0.08em;
   color: var(--gold);
+  text-decoration: none;
   padding-right: 1rem;
   border-right: 1px solid var(--green-border);
+  transition: color 0.25s ease;
+}
+
+.nav-user:hover {
+  color: var(--gold-bright);
 }
 
 .nav-bar .btn-quiet {
@@ -1969,6 +1975,40 @@ tr:hover .thumb-wrap .thumb {
   border-top: 1px solid var(--beige-border);
 }
 
+/* Profile Metadata List */
+.profile-meta-list {
+  margin: 1.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--beige-border);
+  border-bottom: 1px solid var(--beige-border);
+}
+
+.profile-meta-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.35rem;
+}
+
+.profile-meta-item dd {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--green);
+  word-break: break-word;
+}
+
+.profile-stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid {
@@ -2041,6 +2081,10 @@ tr:hover .thumb-wrap .thumb {
   .section-header {
     grid-template-columns: 1fr;
     gap: 0.75rem;
+  }
+
+  .profile-meta-list {
+    grid-template-columns: 1fr;
   }
 
   .preview-row {

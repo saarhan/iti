@@ -7,6 +7,7 @@ import PostCreate from './pages/PostCreate';
 import PostEdit from './pages/PostEdit';
 import PostList from './pages/PostList';
 import PostShow from './pages/PostShow';
+import Profile from './pages/Profile';
 import Register from './pages/Register';
 import ResetPassword from './pages/ResetPassword';
 import TrashedPosts from './pages/TrashedPosts';
@@ -25,6 +26,7 @@ export default function App() {
         </Route>
         <Route element={<RequireAuth />}>
           <Route path="/home" element={<Home />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/posts" element={<PostList />} />
           <Route path="/posts/new" element={<PostCreate />} />
           <Route path="/posts/trashed" element={<TrashedPosts />} />

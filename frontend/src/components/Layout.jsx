@@ -163,6 +163,9 @@ export default function Layout() {
                   <NavLink to="/posts/trashed" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
                     Trashed
                   </NavLink>
+                  <NavLink to="/profile" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+                    Profile
+                  </NavLink>
                 </>
               ) : (
                 <>
@@ -182,7 +185,9 @@ export default function Layout() {
             <div className="nav-end">
               {user ? (
                 <>
-                  <span className="nav-user">{user.name}</span>
+                  <Link to="/profile" className="nav-user link-editorial">
+                    {user.name}
+                  </Link>
                   <button type="button" className="btn btn-quiet" onClick={onLogout}>
                     Log out
                   </button>
@@ -249,6 +254,7 @@ export default function Layout() {
                 {user ? (
                   <>
                     <li className="footer-user">{user.name}</li>
+                    <li><Link to="/profile" className="link-editorial">Profile</Link></li>
                     <li>
                       <button type="button" className="footer-link-btn link-editorial" onClick={onLogout}>
                         Log out

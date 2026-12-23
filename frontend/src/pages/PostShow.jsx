@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, errorLines, mediaUrl } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
+import ConfirmButton from '../components/ConfirmButton';
 
 function formatDate(value) {
   if (!value) return '—';
@@ -15,6 +16,7 @@ function formatDate(value) {
 export default function PostShow() {
   const { user } = useAuth();
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [post, setPost] = useState(null);
   const [error, setError] = useState(null);
 
@@ -89,7 +91,22 @@ export default function PostShow() {
             <p className="slug">/{post.slug}</p>
             <p className="description">{post.description}</p>
             <div className="form-actions">
-              {isOwner && <Link to={`/posts/${post.slug}/edit`} className="btn btn-primary">Edit</Link>}
+              {isOwner && (
+                <>
+                  <Link to={`/posts/${post.slug}/edit`} className="btn btn-primary">Edit</Link>
+                  <ConfirmButton
+                    label="Delete"
+                    confirmLabel="Move to trash"
+                    title="Move post to trash?"
+                    description={`"${post.title}" will be removed from the live ledger. You can restore it later from Trashed.`}
+                    className="btn btn-danger"
+                    onConfirm={async () => {
+                      await api(`/posts/${post.slug}`, { method: 'DELETE' });
+                      navigate('/posts', { state: { notice: 'Post deleted successfully.' } });
+                    }}
+                  />
+                </>
+              )}
               <Link to="/posts" className="btn btn-quiet">Back</Link>
             </div>
           </article>
